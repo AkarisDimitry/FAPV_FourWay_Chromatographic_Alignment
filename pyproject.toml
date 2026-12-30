@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fapv-four-way"
+version = "0.1.0"
+description = "FAPV four-way chromatographic alignment through the unified Chemometrics package"
+requires-python = ">=3.10"
+dependencies = [
+    "akaris-chemometrics @ git+https://github.com/AkarisDimitry/Chemometrics.git@a9d86bb25a89783da81b08c6b9fdd4cc8ebd4a91",
+]
+
+[project.optional-dependencies]
+docs = ["sphinx>=7", "sphinx-rtd-theme>=2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

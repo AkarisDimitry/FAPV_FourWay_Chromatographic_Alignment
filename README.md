@@ -1,73 +1,63 @@
-# Functional Alignment of Pure Vectors (FAPV) for Chromatographic Data
+# Functional Alignment of Pure Vectors (FAPV)
 
-This repository contains a Python implementation of the Functional Alignment of Pure Vectors (FAPV) algorithm for processing and aligning four-way chromatographic data. The FAPV approach is designed to restore quadrilinearity in complex multiway datasets affected by shifts, warping, and severe overlap, enabling reliable quantitative analysis using standard multilinear models (e.g., PARAFAC).
+[![Tests](https://github.com/AkarisDimitry/FAPV_FourWay_Chromatographic_Alignment/actions/workflows/tests.yml/badge.svg)](https://github.com/AkarisDimitry/FAPV_FourWay_Chromatographic_Alignment/actions/workflows/tests.yml)
+[![Documentation](https://github.com/AkarisDimitry/FAPV_FourWay_Chromatographic_Alignment/actions/workflows/pages.yml/badge.svg)](https://akarisdimitry.github.io/FAPV_FourWay_Chromatographic_Alignment/)
 
----
+**FAPV is now part of the unified [Chemometrics](https://github.com/AkarisDimitry/Chemometrics) project.**
+This repository remains an installable FAPV entry point, with a dependency on
+the canonical and tested implementation. Both original histories have been
+merged into Chemometrics.
 
-## Introduction
+![Animated FAPV alignment](examples/results/fapv_alignment.gif)
 
-Four-way LC-FS data often exhibit nonlinearities and poor selectivity due to chromatographic artifacts such as retention time shifts, peak shape distortions, and heavy spectral overlap. These issues frequently hinder the application of conventional multiway calibration models.
+Functional Alignment of Pure Vectors aligns three- and four-way
+chromatographic data affected by retention shifts, peak warping and spectral
+overlap. A functional dictionary estimates pure elution profiles and rebuilds
+the desired analytes using calibration-only reference shapes.
 
-FAPV addresses these challenges by leveraging Functional Data Analysis (FDA) to:
-
-1. Convert discrete raw data into functional representations.
-2. Align and "re-warp" pure chromatographic profiles.
-3. Restore quadrilinearity, allowing robust subsequent calibration with PARAFAC or other multilinear models.
-
----
-
-## Key Features
-
-- Functional treatment of chromatographic modes.
-- Enhanced robustness against severe overlap and nonlinearity.
-- Improved performance in both simulated and experimental scenarios.
-- Compatibility with standard multilinear calibration methods (e.g., PARAFAC).
-
----
-
-## Dependencies
-
-- Python 3.x
-- NumPy
-- SciPy
-- Matplotlib 
-
----
-
-## Installation
-
-Clone the repository and install dependencies:
+## Install
 
 ```bash
 git clone https://github.com/AkarisDimitry/FAPV_FourWay_Chromatographic_Alignment.git
+cd FAPV_FourWay_Chromatographic_Alignment
+pip install .
 ```
 
+Python 3.10+ and Git are required. Installation retrieves the pinned unified
+Chemometrics source revision.
 
----
+## Quickstart
 
-## References
+```python
+from fapv import FAPV, generate_chromatograms
 
-1. Lombardi, J.M., & Bortolato, S.A. (2018). Functional data analysis, a new approach to aligning three-way liquid chromatographic with fluorescence detection data. *Microchemical Journal, 142*, 219–228.
-2. Montemurro, M., Siano, G.G., Alcaráz, M.R., & Goicoechea, H.C. (2017). Third order chromatographic-excitation–emission fluorescence data: Advances, challenges and prospects in analytical applications. *TrAC Trends in Analytical Chemistry, 93*, 119–133.
-3. Parastar, H., & Tauler, R. (2014). Multivariate Curve Resolution of Hyphenated and Multidimensional Chromatographic Measurements: A New Insight to Address Current Chromatographic Challenges. *Analytical Chemistry, 86*, 286–297.
-4. Olivieri, A.C., & Escandar, G.M. (2017). A road map for multi-way calibration models. *Analyst, 142*, 2862–2873.
-5. Ramsay, J.O., & Silverman, B.W. (2005). *Functional Data Analysis* (2nd ed.). Springer.
+data = generate_chromatograms(interferents=1)
+model = FAPV(n_analytes=data.analytes, remove_interferents=True)
+model.fit(data.tensor[:data.calibration_count], data.spectra, data.retention_time)
+result = model.transform(data.tensor)
+print(result.aligned.shape)
+```
 
----
+The historical `FAPV21` and `FAPV32` interfaces remain available through
+`fapv` and `alig`.
 
-## License
+## Gallery
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+![Four-way alignment and quantitative calibration](examples/results/fapv_dashboard.png)
 
----
+Run the included quickstart with `python examples/quickstart.py`. The figures
+come from the [canonical gallery script](https://github.com/AkarisDimitry/Chemometrics/blob/master/examples/fapv_gallery.py).
+The experiment uses synthetic spectral signatures and a held-out test set.
 
-## Contact
+[Full Chemometrics documentation](https://akarisdimitry.github.io/Chemometrics/) ·
+[FAPV documentation](https://akarisdimitry.github.io/FAPV_FourWay_Chromatographic_Alignment/)
 
-For inquiries, please contact:
+## Publications
 
-**Juan Manuel Lombardi**
+- J. M. Lombardi and S. A. Bortolato, *Microchemical Journal* 142 (2018), 219–228.
+  [DOI 10.1016/j.microc.2018.06.041](https://doi.org/10.1016/j.microc.2018.06.041).
+- M. R. Alcaraz, M. Montemurro, P. L. Pisano, J. M. Lombardi and S. A. Bortolato,
+  *Analytica Chimica Acta* 1356 (2025), 344044.
+  [DOI 10.1016/j.aca.2025.344044](https://doi.org/10.1016/j.aca.2025.344044).
 
-**Fritz Haber Institute - Max-Planck-Gesellschaft**
-
-**lombardi@fhi-berlin.mpg.de**
-
+Licensed under the [MIT License](LICENSE), as declared by the original FAPV project.
